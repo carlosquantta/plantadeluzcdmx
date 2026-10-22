@@ -375,5 +375,43 @@
   </div>
 </footer>
 
+  <!-- Además del correo (FormSubmit), el lead se registra en SC Volt Admin -->
+  <script>
+  (function () {
+    var form = document.querySelector('form[action*="formsubmit"]');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+      try {
+        if ((form.querySelector('[name="_honey"]') || {}).value) return;
+        var fd = new FormData(form);
+        var g = function (k) { return (fd.get(k) || '').toString().trim(); };
+        var todos = function (k) { return fd.getAll(k).join(', '); };
+        var mensaje = 'Tipo: ' + (todos('tipo_evento') || '-') +
+          ' | Capacidad: ' + g('capacidad') +
+          ' | Dirección: ' + g('direccion') +
+          (todos('adicionales') ? ' | Adicionales: ' + todos('adicionales') : '');
+        fetch('https://pzdnrpxilsnaoacwzoac.supabase.co/rest/v1/leads', {
+          method: 'POST',
+          keepalive: true,
+          headers: {
+            apikey: 'sb_publishable_SaUeYdV7FmXT5i1u97_uzA_740qktLx',
+            Authorization: 'Bearer sb_publishable_SaUeYdV7FmXT5i1u97_uzA_740qktLx',
+            'Content-Type': 'application/json',
+            'Content-Profile': 'scvolt',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({
+            nombre: g('nombre').slice(0, 200),
+            correo: g('correo').slice(0, 200),
+            telefono: g('telefono').slice(0, 40),
+            fecha_evento: (g('fecha') + ' ' + g('horario')).trim().slice(0, 100),
+            mensaje: mensaje.slice(0, 2000),
+            fuente: 'cotizar'
+          })
+        }).catch(function () {});
+      } catch (e) {}
+    });
+  })();
+  </script>
 </body>
 </html>
