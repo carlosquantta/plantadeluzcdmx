@@ -375,6 +375,32 @@
   </div>
 </footer>
 
+  <!-- Atribución de campañas: guarda gclid/utm del último clic (90 días) y los agrega al formulario -->
+  <script>
+  (function () {
+    var CLAVES = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var DIAS = 90, KEY = 'scv_atrib', atrib = {};
+    try {
+      var p = new URLSearchParams(location.search), hay = false;
+      CLAVES.forEach(function (k) { var v = (p.get(k) || '').trim(); if (v) { atrib[k] = v.slice(0, 300); hay = true; } });
+      if (hay) {
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: atrib })); } catch (e) {}
+      } else {
+        var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (s && s.v && Date.now() - s.t < DIAS * 864e5) atrib = s.v;
+      }
+    } catch (e) {}
+    var form = document.querySelector('form[action*="formsubmit"]');
+    if (!form) return;
+    CLAVES.forEach(function (k) {
+      if (!atrib[k]) return;
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = atrib[k];
+      form.appendChild(i);
+    });
+  })();
+  </script>
+
   <!-- Además del correo (FormSubmit), el lead se registra en SC Volt Admin -->
   <script>
   (function () {
@@ -406,7 +432,13 @@
             telefono: g('telefono').slice(0, 40),
             fecha_evento: (g('fecha') + ' ' + g('horario')).trim().slice(0, 100),
             mensaje: mensaje.slice(0, 2000),
-            fuente: 'cotizar'
+            fuente: 'cotizar',
+            gclid: g('gclid').slice(0, 300) || null,
+            utm_source: g('utm_source').slice(0, 200) || null,
+            utm_medium: g('utm_medium').slice(0, 200) || null,
+            utm_campaign: g('utm_campaign').slice(0, 200) || null,
+            utm_term: g('utm_term').slice(0, 200) || null,
+            utm_content: g('utm_content').slice(0, 200) || null
           })
         }).catch(function () {});
       } catch (e) {}
