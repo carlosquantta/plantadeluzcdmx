@@ -1,6 +1,6 @@
 # SC Volt — Renta de Plantas de Luz Móviles CDMX
 
-> SC Volt es una empresa especializada en renta de plantas de luz móviles (generadores eléctricos diésel) para eventos, construcción e industria en Ciudad de México y el área metropolitana. Operamos bajo el dominio plantadeluzcdmx.com.
+> SC Volt es una empresa especializada en renta de plantas de luz móviles (generadores eléctricos diésel) para eventos e industria en Ciudad de México y el área metropolitana. Operamos bajo el dominio plantadeluzcdmx.com.
 
 ## Qué hacemos
 
@@ -21,7 +21,6 @@ Servicio disponible 24 horas al día, los 7 días de la semana, los 365 días de
 - Ferias, kermeses y eventos en espacios públicos
 - Bodas, quinceañeras y celebraciones sociales
 - Eventos corporativos, galerías de arte, lanzamientos de marca
-- Obras de construcción sin suministro CFE
 - Restaurantes, bares, hospitales y plazas comerciales con cortes de luz
 
 ## Cobertura geográfica
